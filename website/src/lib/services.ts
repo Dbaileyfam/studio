@@ -6,9 +6,9 @@ export type ServiceSlug =
   | "websites-for-musicians"
   | "small-business-websites"
   | "epk-design-for-musicians"
+  | "graphic-design"
   | "studio-rental"
-  | "drum-lessons-sandy-utah"
-  | "social-media";
+  | "drum-lessons-sandy-utah";
 
 export type ServiceExample = {
   label: string;
@@ -22,6 +22,16 @@ export type ServicePricing = {
   label: string;
   price: string;
   note?: string;
+  /** Optional pricing group for split sections (e.g. Single designs vs Packages). */
+  group?: "singles" | "packages";
+  /** When true, shows an Order control that opens the graphics order form. */
+  orderable?: boolean;
+};
+
+export type ServiceHeroExtraCta = {
+  label: string;
+  /** In-page hash (e.g. #packages) or internal path */
+  to: string;
 };
 
 export type ServiceSection = {
@@ -61,6 +71,8 @@ export type Service = {
   /** Jumps straight to the deposit and payment step. */
   depositCta?: { label: string; to: string };
   secondaryCta?: { label: string; href: string; external?: boolean };
+  /** Extra hero buttons shown next to the primary CTA and Contact us. */
+  heroExtraCtas?: ServiceHeroExtraCta[];
   /** Cross-promotion shown at the bottom of the service page. */
   relatedPrompt?: { text: string; to: string; linkLabel: string };
   /** When false, hidden from the homepage, services hub, and sitemap. */
@@ -471,9 +483,9 @@ const ALL_SERVICES: Service[] = [
       external: false,
     },
     relatedPrompt: {
-      text: "In a band instead?",
-      to: "/websites-for-musicians",
-      linkLabel: "801 Family Websites",
+      text: "Need a logo, one-sheet, or business cards too?",
+      to: "/graphic-design",
+      linkLabel: "Logos, one-sheets & graphics",
     },
   },
   {
@@ -573,7 +585,237 @@ const ALL_SERVICES: Service[] = [
       external: false,
     },
     relatedPrompt: {
-      text: "Need a full website too?",
+      text: "Need a one-sheet, logo, or other graphics to match?",
+      to: "/graphic-design",
+      linkLabel: "Logos, one-sheets & graphics",
+    },
+  },
+  {
+    slug: "graphic-design",
+    cardTitle: "Logos, One-Sheets & Graphics",
+    navLabel: "Graphics",
+    title: "Logos, One-Sheets & Graphics",
+    metaDescription:
+      "Buy logos, one-sheets, flyers, album covers, business cards, and other graphics for bands and small businesses. Starting at $30 at 801 Family Studios in Sandy, Utah.",
+    keywords: [
+      "band logo design Utah",
+      "one sheet design for musicians",
+      "small business logo design Salt Lake City",
+      "show flyer design Sandy Utah",
+      "graphic design for bands",
+    ],
+    icon: "🎨",
+    gradient: "from-amber-500/20 to-rose-500/20",
+    borderColor: "border-amber-400/30",
+    cardDescription:
+      "Logos $100, one-sheets $75, flyers $50, and more. Graphics for bands and small businesses.",
+    homeTeaser:
+      "Buy logos, one-sheets, flyers, album covers, business cards, and other graphics for a band or small business.",
+    heroSubtitle:
+      "Print-ready and digital graphics you can order one piece at a time, or as a matching set.",
+    startingPrice: "Single designs from $30 · Logos $100 · One-sheets $75",
+    intro:
+      "Bands and small businesses need the same kind of polished files: a logo people remember, a one-sheet that explains who you are, and the flyers, cards, and covers that go with them. Order a single graphic or a package. We design it, send proofs, and deliver files you can print, post, or hand to a venue, shop, or printer.",
+    examples: [
+      {
+        label: "Poster and promo samples",
+        description: "Browse show flyers, brand composites, and promo art from our portfolio.",
+        href: `${WEB_PORTFOLIO_URL}#posters`,
+        external: false,
+      },
+      {
+        label: "EPK design",
+        description: "Pair a one-sheet or logo with a press-ready EPK for venues and media.",
+        to: "/epk-design-for-musicians",
+      },
+      {
+        label: "801 Family Websites for business",
+        description: "Need a site to go with your new logo and one-sheet?",
+        to: "/small-business-websites",
+      },
+    ],
+    sections: [
+      {
+        heading: "Who this is for",
+        body: "Order graphics when you need files that look finished, whether you are booking shows or running a shop.",
+        bullets: [
+          "Bands and solo artists who need a logo, one-sheet, flyer, or cover art",
+          "Small businesses that need a logo, sell sheet, business cards, or a menu",
+          "Anyone replacing homemade graphics with files a printer or venue can use",
+        ],
+      },
+      {
+        heading: "What you can buy",
+        body: "Each piece is designed for the place it will actually be used — print, email, a merch table, or a phone screen.",
+        bullets: [
+          "Logo or wordmark, plus a simplified mark when you need one",
+          "One-sheet or sell sheet for venues, press, wholesale, or walk-in customers",
+          "Show flyers, tour posters, event posters, and promo graphics",
+          "Album or single covers, merch art, and stickers",
+          "Business cards, menus, banners, and signs",
+        ],
+      },
+      {
+        heading: "Band Kit — $225",
+        body: "A matching set for a band that needs the basics in one order.",
+        bullets: [
+          "Logo or wordmark",
+          "One-sheet",
+          "Show flyer",
+          "Album or single cover",
+          "Two revision rounds",
+        ],
+      },
+      {
+        heading: "Business Kit — $225",
+        body: "A matching set for a shop or service that needs to look established.",
+        bullets: [
+          "Logo or wordmark",
+          "One-sheet or sell sheet",
+          "Business card design",
+          "Flyer or promo graphic",
+          "Two revision rounds",
+        ],
+      },
+      {
+        heading: "How ordering works",
+        body:
+          "Fill out the order form on this page. It emails us what you want, your deadline, and any logos, photos, or copy you already have. We confirm the order, send a proof, and deliver print-ready and digital files when the design is approved.",
+      },
+    ],
+    pricing: [
+      {
+        label: "Logo or wordmark",
+        price: "$100",
+        group: "singles",
+        note: "Primary mark for a band or business. Includes two revision rounds.",
+        orderable: true,
+      },
+      {
+        label: "One-sheet or sell sheet",
+        price: "$75",
+        group: "singles",
+        note: "One-page PDF for venues, press, wholesale, or customers.",
+        orderable: true,
+      },
+      {
+        label: "Show flyer or event poster",
+        price: "$50",
+        group: "singles",
+        orderable: true,
+      },
+      {
+        label: "Promo graphic",
+        price: "$30",
+        group: "singles",
+        note: "Square or story-sized graphic for a show, sale, or announcement.",
+        orderable: true,
+      },
+      {
+        label: "Album or single cover",
+        price: "$75",
+        group: "singles",
+        orderable: true,
+      },
+      {
+        label: "Tour poster",
+        price: "$75",
+        group: "singles",
+        orderable: true,
+      },
+      {
+        label: "Merch or T-shirt design",
+        price: "$75",
+        group: "singles",
+        orderable: true,
+      },
+      {
+        label: "Business card design",
+        price: "$50",
+        group: "singles",
+        note: "Print-ready front, or front and back.",
+        orderable: true,
+      },
+      {
+        label: "Menu or price list",
+        price: "$75",
+        group: "singles",
+        orderable: true,
+      },
+      {
+        label: "Banner or sign",
+        price: "$75",
+        group: "singles",
+        note: "Stage banner, storefront sign, or event banner layout.",
+        orderable: true,
+      },
+      {
+        label: "Sticker design",
+        price: "$40",
+        group: "singles",
+        orderable: true,
+      },
+      {
+        label: "Band Kit",
+        price: "$225",
+        group: "packages",
+        note: "Logo, one-sheet, show flyer, album or single cover, two revision rounds",
+        orderable: true,
+      },
+      {
+        label: "Business Kit",
+        price: "$225",
+        group: "packages",
+        note: "Logo, one-sheet or sell sheet, business cards, flyer, two revision rounds",
+        orderable: true,
+      },
+      {
+        label: "Show Promotion Package",
+        price: "$100",
+        group: "packages",
+        note: "Main flyer, square version, and story-sized version",
+        orderable: true,
+      },
+    ],
+    faqs: [
+      {
+        question: "Can I buy one graphic, or do I need a package?",
+        answer:
+          "Either works. Single designs start at $30. Packages are the better value when you want a logo, one-sheet, and promo pieces that match.",
+      },
+      {
+        question: "Do you design for small businesses as well as bands?",
+        answer:
+          "Yes. Logos, one-sheets, business cards, menus, flyers, banners, and signs are available for shops and service businesses as well as bands.",
+      },
+      {
+        question: "What do I need to send?",
+        answer:
+          "Fill out the order form with your name, what you are ordering, the deadline, and any existing logo, photos, colors, or copy. For a one-sheet, include a short bio or business description, contact info, and the details you want on the page.",
+      },
+      {
+        question: "What files do I get?",
+        answer:
+          "You get print-ready and digital files for the piece you ordered, such as PDF, PNG, or JPG, sized for print, email, or posting.",
+      },
+      {
+        question: "How do I order and pay?",
+        answer:
+          "Use Order on any graphic or package, or fill out the order form on this page. The form emails us. We confirm the price and send payment instructions before design starts.",
+      },
+    ],
+    primaryCta: { label: "Order graphics", to: "/graphic-design#order-form" },
+    secondaryCta: {
+      label: "See poster and promo samples",
+      href: `${WEB_PORTFOLIO_URL}#posters`,
+      external: false,
+    },
+    heroExtraCtas: [
+      { label: "Packages", to: "#packages" },
+      { label: "Single designs", to: "#single-designs" },
+    ],
+    relatedPrompt: {
+      text: "Need a website or EPK to go with your new graphics?",
       to: "/websites-for-musicians",
       linkLabel: "801 Family Websites",
     },
@@ -700,216 +942,6 @@ const ALL_SERVICES: Service[] = [
       text: "Interested in recording or performance coaching?",
       to: "/recording-studio-sandy-utah",
       linkLabel: "Recording studio Sandy Utah",
-    },
-  },
-  {
-    slug: "social-media",
-    cardTitle: "Social Media",
-    navLabel: "Social Media",
-    title: "Social Media Management & Promotion",
-    metaDescription:
-      "Social media management for bands, artists, and local businesses in Utah — monthly packages from $125/mo with finished posts, reels, captions, and scheduling at 801 Family Studios.",
-    keywords: [
-      "social media management Utah",
-      "social media for bands",
-      "Instagram management Sandy Utah",
-      "local business social media Salt Lake City",
-      "music marketing Utah",
-    ],
-    icon: "📣",
-    gradient: "from-emerald-500/20 to-teal-500/20",
-    borderColor: "border-emerald-400/30",
-    cardDescription:
-      "Monthly packages from $125/mo. Finished posts, reels, captions, scheduling, and strategy for bands, artists, and local businesses.",
-    homeTeaser:
-      "Consistent, professional content that keeps your page active, polished, and easy to book or buy from.",
-    heroSubtitle:
-      "Consistent, professional content that keeps your page active, polished, and easy to book or buy from.",
-    startingPrice: "From $125/month · Full-service from $1,200/month",
-    intro:
-      "Social media packages for bands, solo artists, and local businesses who want a consistent online presence without spending hours each week on captions, graphics, and scheduling. You provide the raw content and details — we turn it into polished, ready-to-publish posts.",
-    examples: [
-      {
-        label: "Featured artists",
-        description: "See bands and businesses in our community keeping active online.",
-        to: "/featured-artists",
-      },
-      {
-        label: "801 Family Websites",
-        description: "Pair social media with an 801 Family Website for music, shows, and contact.",
-        to: "/websites-for-musicians",
-      },
-      {
-        label: "801 Family Websites for business",
-        description: "Sites starting at $2,000 for services, hours, photos, and customer contact.",
-        to: "/small-business-websites",
-      },
-    ],
-    sections: [
-      {
-        heading: "Who this is for",
-        body: "Whether you need a simple consistent presence or full campaign support, there is a package built for your goals.",
-        bullets: [
-          "Bands and solo artists promoting shows, releases, and booking",
-          "Venues, studios, and service businesses with regular events or offerings",
-          "Clients who create their own content but want direction and scheduling support",
-          "Businesses ready for growth with reels, engagement, and analytics",
-        ],
-      },
-      {
-        heading: "What \"finished posts\" means",
-        body: "We create each post using your photos, videos, event info, announcements, music links, reviews, services, prices, logos, or updates.",
-        bullets: [
-          "Caption, simple graphic or layout, hashtags, and location tags",
-          "Account tagging and scheduled or live posting",
-          "Client provides raw content; we deliver polished, ready-to-publish posts",
-        ],
-      },
-      {
-        heading: "What you provide vs. what we handle",
-        body: "Clear roles keep your feed active without overwhelming your schedule.",
-        bullets: [
-          "You provide: photos, videos, event dates, service details, logos, links, prices, promotions, and timely approvals",
-          "We provide: content planning, captions, simple design, scheduling/posting, hashtags, tags, local positioning, and monthly performance notes",
-        ],
-      },
-      {
-        heading: "Example content for bands",
-        body: "Posts we create to keep your band visible and bookable.",
-        bullets: [
-          "Upcoming show announcement, reminder, and after-show recap",
-          "Live or rehearsal clip and band member spotlight",
-          "Song, album, or EPK promo and booking call-to-action",
-          "Behind-the-scenes studio content",
-        ],
-      },
-      {
-        heading: "Example content for businesses",
-        body: "Posts that build trust and drive inquiries for local businesses.",
-        bullets: [
-          "Service spotlight, customer testimonial, and before/after post",
-          "Behind-the-scenes post, promo or special, and educational tip",
-          "Staff or owner spotlight and call-to-action post",
-        ],
-      },
-    ],
-    pricing: [
-      {
-        label: "Content Direction Only",
-        price: "$125/month",
-        note: "8 post ideas, caption drafts, suggested schedule, hashtags, and content prompts — you create and post",
-      },
-      {
-        label: "Social Starter",
-        price: "$250/month",
-        note: "8 finished posts/month — Facebook + Instagram, captions, simple graphics, hashtags, scheduling, basic monthly summary",
-      },
-      {
-        label: "Consistent Presence",
-        price: "$450/month",
-        note: "12–16 finished posts/month, 4 reels/short videos from your footage, content calendar, light comment/message monitoring, monthly performance notes",
-      },
-      {
-        label: "Business / Band Builder",
-        price: "$650/month",
-        note: "16 finished posts/month, 6 reels/short videos, testimonials, service/show promos, call-to-action posts, light engagement, monthly report",
-      },
-      {
-        label: "Growth Package",
-        price: "$750/month",
-        note: "20 finished posts/month, 8 reels/short videos, Facebook + Instagram + one extra platform, strategy call, community engagement, analytics report",
-      },
-      {
-        label: "Full-Service Local Promo",
-        price: "From $1,200/month",
-        note: "25–30 posts/month, 10–12 reels/short videos, weekly check-in, campaign planning, website/link-in-bio updates, basic ad management — ad spend not included",
-      },
-      {
-        label: "Single flyer or social graphic",
-        price: "$25–$50",
-        note: "One-time add-on",
-      },
-      {
-        label: "Reel edit from provided footage",
-        price: "$40–$75",
-        note: "One-time add-on",
-      },
-      {
-        label: "Event promo campaign",
-        price: "$100–$250",
-        note: "One-time add-on",
-      },
-      {
-        label: "EPK refresh",
-        price: "$100–$250",
-        note: "One-time add-on",
-      },
-      {
-        label: "Website update tied to campaign",
-        price: "$50–$150",
-        note: "One-time add-on",
-      },
-      {
-        label: "Content shoot (1–2 hours)",
-        price: "$150–$300",
-        note: "One-time add-on",
-      },
-      {
-        label: "Paid ad setup",
-        price: "$100–$250",
-        note: "One-time add-on — ad spend not included",
-      },
-      {
-        label: "Extra platform",
-        price: "+$75–$150/month",
-        note: "Add-on to any monthly package",
-      },
-      {
-        label: "Extra reel or video",
-        price: "+$40–$75 each",
-        note: "Add-on to any monthly package",
-      },
-    ],
-    faqs: [
-      {
-        question: "What content do I need to provide and when?",
-        answer:
-          "Submit client-provided content at least 7 days before the scheduled post date. Rush posts requested with less than 48 hours notice may be billed separately.",
-      },
-      {
-        question: "Are revisions included?",
-        answer:
-          "One revision round is included per post before publishing when approval is required.",
-      },
-      {
-        question: "Is paid ad spend included?",
-        answer:
-          "No. Paid ad setup is available as an add-on, but ad spend is not included in any package.",
-      },
-      {
-        question: "Do packages guarantee followers, bookings, or sales?",
-        answer:
-          "No. Packages do not guarantee followers, bookings, sales, or viral posts — but consistent, professional content gives you a stronger foundation to grow from.",
-      },
-      {
-        question: "Do unused posts roll over?",
-        answer: "Unused posts do not roll over unless agreed in writing.",
-      },
-      {
-        question: "Can I cancel my monthly package?",
-        answer: "Monthly packages may be cancelled with 14 days notice.",
-      },
-      {
-        question: "Need a custom plan?",
-        answer:
-          "We can build a package around your show schedule, launch, business goals, or content volume. Contact us to discuss a custom plan.",
-      },
-    ],
-    primaryCta: { label: "Talk about social media", to: "/contact" },
-    relatedPrompt: {
-      text: "Need a website or EPK to pair with your social presence?",
-      to: "/websites-for-musicians",
-      linkLabel: "801 Family Websites",
     },
   },
 ];

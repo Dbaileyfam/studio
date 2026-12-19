@@ -1,5 +1,6 @@
 import AnimatedPageTransition from "@/components/AnimatedPageTransition";
 import PageSEO from "@/components/PageSEO";
+import GraphicsOrderForm from "@/components/GraphicsOrderForm";
 import SmallBusinessBriefForm from "@/components/SmallBusinessBriefForm";
 import StudioGallery from "@/components/StudioGallery";
 import { Button } from "@/components/ui/button";
@@ -8,6 +9,7 @@ import {
   getServiceBySlug,
   getServicePath,
   getServiceSlugFromPathname,
+  type ServicePricing,
 } from "@/lib/services";
 import { SITE_EMAIL, SITE_LOCATION, SITE_NAME, SITE_URL, sitePath } from "@/lib/site";
 import { motion } from "framer-motion";
@@ -24,16 +26,54 @@ const fadeIn = {
   }),
 };
 
+const PricingTierList = ({
+  tiers,
+  orderPath,
+}: {
+  tiers: ServicePricing[];
+  orderPath?: string;
+}) => (
+  <ul className="space-y-4">
+    {tiers.map((tier) => (
+      <li
+        key={tier.label}
+        className="border-b border-white/10 pb-4 last:border-0 last:pb-0"
+      >
+        <div className="flex items-baseline justify-between gap-4">
+          <span className="text-white font-medium">{tier.label}</span>
+          <span className="text-teal-300 font-bold text-xl shrink-0">{tier.price}</span>
+        </div>
+        {tier.note && <p className="text-sm text-gray-400 mt-1">{tier.note}</p>}
+        {tier.orderable && orderPath && (
+          <Link
+            to={`${orderPath}?item=${encodeURIComponent(tier.label)}#order-form`}
+            className="mt-3 inline-flex items-center justify-center rounded-full bg-[var(--accent-warm)] px-4 py-2 text-sm font-semibold text-[var(--bg-base)] hover:bg-amber-400"
+          >
+            Order
+          </Link>
+        )}
+      </li>
+    ))}
+  </ul>
+);
+
 const ServiceDetail = () => {
-  const { pathname } = useLocation();
+  const { pathname, hash } = useLocation();
   const slug = getServiceSlugFromPathname(pathname);
   const service = getServiceBySlug(slug);
 
   useEffect(() => {
+    if (hash) {
+      const id = hash.slice(1);
+      requestAnimationFrame(() => {
+        document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
+      });
+      return;
+    }
     window.scrollTo(0, 0);
     document.documentElement.scrollTop = 0;
     document.body.scrollTop = 0;
-  }, [slug]);
+  }, [slug, hash]);
 
   useEffect(() => {
     if (!service) return;
@@ -161,6 +201,20 @@ const ServiceDetail = () => {
                       <Link to={service.depositCta.to}>{service.depositCta.label}</Link>
                     </Button>
                   )}
+                  {service.heroExtraCtas?.map((cta) => (
+                    <Button
+                      key={cta.label}
+                      asChild
+                      variant="outline"
+                      className="rounded-full border-white/30 text-white hover:bg-white/10 font-semibold"
+                    >
+                      {cta.to.startsWith("#") ? (
+                        <a href={cta.to}>{cta.label}</a>
+                      ) : (
+                        <Link to={cta.to}>{cta.label}</Link>
+                      )}
+                    </Button>
+                  ))}
                   <Button
                     asChild
                     variant="outline"
@@ -183,6 +237,7 @@ const ServiceDetail = () => {
             </motion.p>
 
             {service.slug === "small-business-websites" && <SmallBusinessBriefForm />}
+            {service.slug === "graphic-design" && <GraphicsOrderForm />}
 
             {serviceHasStudioGallery(service.slug) && (
               <motion.section
@@ -273,22 +328,32 @@ const ServiceDetail = () => {
               viewport={{ once: true }}
             >
               <h2 className="text-2xl font-bold text-white mb-5">Pricing</h2>
-              <ul className="space-y-4">
-                {service.pricing.map((tier) => (
-                  <li
-                    key={tier.label}
-                    className="border-b border-white/10 pb-4 last:border-0 last:pb-0"
-                  >
-                    <div className="flex items-baseline justify-between gap-4">
-                      <span className="text-white font-medium">{tier.label}</span>
-                      <span className="text-teal-300 font-bold text-xl shrink-0">{tier.price}</span>
+              {service.pricing.some((tier) => tier.group) ? (
+                <div className="space-y-8">
+                  {service.pricing.some((tier) => tier.group === "singles") && (
+                    <div id="single-designs" className="scroll-mt-28">
+                      <h3 className="text-lg font-semibold text-teal-200 mb-4">
+                        Single designs
+                      </h3>
+                      <PricingTierList
+                        tiers={service.pricing.filter((tier) => tier.group === "singles")}
+                        orderPath={path}
+                      />
                     </div>
-                    {tier.note && (
-                      <p className="text-sm text-gray-400 mt-1">{tier.note}</p>
-                    )}
-                  </li>
-                ))}
-              </ul>
+                  )}
+                  {service.pricing.some((tier) => tier.group === "packages") && (
+                    <div id="packages" className="scroll-mt-28">
+                      <h3 className="text-lg font-semibold text-teal-200 mb-4">Packages</h3>
+                      <PricingTierList
+                        tiers={service.pricing.filter((tier) => tier.group === "packages")}
+                        orderPath={path}
+                      />
+                    </div>
+                  )}
+                </div>
+              ) : (
+                <PricingTierList tiers={service.pricing} orderPath={path} />
+              )}
             </motion.section>
 
             {service.faqs.length > 0 && (

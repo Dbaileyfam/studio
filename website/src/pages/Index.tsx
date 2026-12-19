@@ -28,7 +28,7 @@ const STUDIO_REEL_SRC = "/studio.MOV";
 const HEADLINE =
   "Salt Lake City-Area Music Studio for Artist Growth";
 const SUBHEADLINE =
-  "801 Family Studios helps musicians, bands, and performers record music, build 801 Family Websites and EPKs, and grow their presence — based just south of Salt Lake City and serving artists everywhere.";
+  "801 Family Studios helps musicians, bands, and small businesses record music, build 801 Family Websites and EPKs, and order logos, one-sheets, and other graphics — based just south of Salt Lake City and serving artists everywhere.";
 const HEADLINE_STAGGER = 0.07;
 const HEADLINE_REVEAL_END =
   HEADLINE.split(/\s+/).length * HEADLINE_STAGGER + 0.35;
@@ -333,6 +333,14 @@ const Index = () => {
                             Website portfolio
                           </a>
                         )}
+                        {service.slug === "graphic-design" && (
+                          <a
+                            href={`${WEB_PORTFOLIO_URL}#posters`}
+                            className="mt-3 inline-flex items-center justify-center gap-1.5 text-sm font-semibold text-white/80 hover:text-white transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-white/60 rounded-full"
+                          >
+                            Poster and promo samples
+                          </a>
+                        )}
                         <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-0 h-1 bg-gradient-to-r from-transparent via-white to-transparent group-hover:w-3/4 transition-all duration-500 rounded-full" />
                       </div>
                     </motion.div>
@@ -360,7 +368,7 @@ const Index = () => {
                   {SITE_NAME} is based in Sandy, Utah (Salt Lake City area) and works with musicians, bands, artists,
                   creatives, and small businesses throughout the Salt Lake area and beyond.
                   Whether you need recording, mixing, mastering, a website, an EPK,
-                  or drum lessons, we help you create a more professional presence
+                  logos, one-sheets, or drum lessons, we help you create a more professional presence
                   online and in person.
                 </p>
               </motion.div>

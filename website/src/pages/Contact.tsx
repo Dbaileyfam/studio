@@ -1,6 +1,7 @@
 import AnimatedPageTransition from "@/components/AnimatedPageTransition";
 import { motion } from "framer-motion";
-import { Mail, MapPin, Phone, Facebook, Instagram, MessageCircle } from "lucide-react";
+import { Mail, MapPin, Phone, Facebook, Instagram, MessageCircle, Wallet } from "lucide-react";
+import { VENMO_HANDLE, VENMO_PROFILE_URL } from "@/lib/storeProducts";
 
 const Contact = () => {
   const fadeIn = {
@@ -54,6 +55,14 @@ const Contact = () => {
       value: "@801familystudios",
       link: "https://www.instagram.com/801familystudios/",
       color: "from-pink-500 to-rose-600",
+      external: true
+    },
+    {
+      icon: Wallet,
+      title: "Venmo",
+      value: VENMO_HANDLE,
+      link: VENMO_PROFILE_URL,
+      color: "from-sky-500 to-blue-600",
       external: true
     }
   ];

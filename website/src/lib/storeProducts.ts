@@ -8,7 +8,8 @@ export const ORDER_DELIVERY_NOTE =
 export const ORDER_BRIEF_FORM_URL =
   "https://docs.google.com/document/d/1rhV5WO6LOe0U_e_yFEx_IAnK8kzA7iUa7sjBhU05jsI/copy";
 
-export const VENMO_PROFILE_URL = "https://venmo.com/u/Desiree-Bailey-3";
+export const VENMO_HANDLE = "@The801FamilyStudios";
+export const VENMO_PROFILE_URL = "https://venmo.com/u/The801FamilyStudios";
 export const PAYPAL_QR_SRC = "/payments/paypal-qr.png";
 export const VENMO_QR_SRC = "/payments/venmo-qr.png";
 

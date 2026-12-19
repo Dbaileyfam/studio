@@ -30,6 +30,12 @@ export const HOME_FAQS: HomeFaq[] = [
     link: { to: "/store?product=bundle#order-brief", label: "801 Family Website + EPK" },
   },
   {
+    question: "Can I buy a logo, one-sheet, or other graphics?",
+    answer:
+      "Yes. Bands and small businesses can order logos, one-sheets, flyers, album covers, business cards, menus, banners, and matching packages. Fill out the order form on that page and it emails us. Single designs start at $30, logos are $100, and one-sheets are $75.",
+    link: { to: "/graphic-design", label: "Logos, one-sheets & graphics" },
+  },
+  {
     question: "Do you work with small businesses outside of music?",
     answer:
       "Yes. 801 Family Websites for small businesses start at $2,000. Fill out the brief on that page and it emails us. We reply with an invoice for a 50% deposit. Larger sites cost more. Simple edits are included free. Complex changes are $25/hr.",

@@ -3,7 +3,10 @@ import { STORE_FORM_EMAIL } from "@/lib/storeProducts";
 const IFRAME_NAME = "formsubmit_store_order";
 
 /** Sends order details via FormSubmit (no CORS — uses a hidden form POST). */
-export function submitStoreOrderEmail(fields: Record<string, string>): void {
+export function submitStoreOrderEmail(
+  fields: Record<string, string>,
+  to: string = STORE_FORM_EMAIL
+): void {
   let iframe = document.getElementById(IFRAME_NAME) as HTMLIFrameElement | null;
   if (!iframe) {
     iframe = document.createElement("iframe");
@@ -17,7 +20,7 @@ export function submitStoreOrderEmail(fields: Record<string, string>): void {
 
   const form = document.createElement("form");
   form.method = "POST";
-  form.action = `https://formsubmit.co/${encodeURIComponent(STORE_FORM_EMAIL)}`;
+  form.action = `https://formsubmit.co/${encodeURIComponent(to)}`;
   form.target = IFRAME_NAME;
   form.acceptCharset = "UTF-8";
 

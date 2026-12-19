@@ -8,6 +8,9 @@ export const LEGACY_PATH_REDIRECTS: Record<string, ServiceSlug> = {
   websites: "websites-for-musicians",
   epk: "epk-design-for-musicians",
   "drum-lessons": "drum-lessons-sandy-utah",
+  "social-media": "graphic-design",
+  "graphic-design-for-bands": "graphic-design",
+  graphics: "graphic-design",
 };
 
 export const legacyRedirectTarget = (segment: string): string | null => {
