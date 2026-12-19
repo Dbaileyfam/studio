@@ -39,7 +39,7 @@ export const STORE_PRODUCTS: StoreProduct[] = [
     price: 500,
     tagline: "Your band's home online",
     description:
-      "One complete site with bio, music, photos, shows, contact, and links. Simple edits included free; complex changes are $25/hr.",
+      "One complete site with bio, music, photos, shows, contact, and links. Simple edits included free; complex changes are $50/hr.",
     includes: [
       "Custom design for your band",
       "Bio, music, photos & show listings",
@@ -57,7 +57,7 @@ export const STORE_PRODUCTS: StoreProduct[] = [
     price: 200,
     tagline: "Press & booking ready",
     description:
-      "Electronic press kit with bio, photos, music/video, and booking info. Simple edits included free; complex changes are $25/hr.",
+      "Electronic press kit with bio, photos, music/video, and booking info. Simple edits included free; complex changes are $50/hr.",
     includes: [
       "Press-ready bio & photos",
       "Music & video embeds",
@@ -75,7 +75,7 @@ export const STORE_PRODUCTS: StoreProduct[] = [
     price: 650,
     tagline: "Site and press kit together",
     description:
-      "Full 801 Family Website and electronic press kit in one package. Save $50 vs ordering separately. Simple edits included free; complex changes are $25/hr.",
+      "Full 801 Family Website and electronic press kit in one package. Save $50 vs ordering separately. Simple edits included free; complex changes are $50/hr.",
     includes: [
       "Everything in the 801 Family Website package",
       "Everything in the Band EPK package",
