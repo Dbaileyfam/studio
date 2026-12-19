@@ -45,6 +45,6 @@ jobs:
           publish_branch: gh-pages
           force_orphan: false
           enable_jekyll: false
-          # Keep CNAME / custom domain and dotfiles like .nojekyll
-          keep_files: false
+          # Keep previous hashed CSS/JS so cached HTML does not go blank after a deploy
+          keep_files: true
           commit_message: "Deploy website from main"
